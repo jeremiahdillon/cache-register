@@ -14,6 +14,7 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     # Curated datasets are append-only: no published row edited or removed (skipped if the base lacks the file).
     uv run --frozen --quiet python -m cachereg.sources.curated_disclosures.dataset --base "$remote_sha" --head "$local_sha"
     uv run --frozen --quiet python -m cachereg.sources.curated_asset_values.dataset --base "$remote_sha" --head "$local_sha"
+    uv run --frozen --quiet python -m cachereg.sources.curated_study_figures.dataset --base "$remote_sha" --head "$local_sha"
   fi
 done
 uv run --frozen --quiet ruff check --quiet

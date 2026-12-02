@@ -1,0 +1,145 @@
+# Controlled vocabulary of config/curated/study_figures.csv (source curated_study_figures).
+# Each measure: publisher, a short label, the exact question or definition as published, the responses a row may
+# carry (lower_snake_case) and the units. `share: true` marks a share of respondents (0–100).
+
+measures:
+  # --- Blue Rose Research, "Public Attitudes Toward AI and the Future" (memo of 2026-11-22) ---
+  br_world_without_work:
+    publisher: Blue Rose Research
+    label: Would want a world without work
+    share: true
+    wording: >-
+      Some people say that advances in artificial intelligence (AI) could lead to a future where machines do nearly
+      all the work and people no longer need a job to make a living. Which of the following comes closer to your
+      view, even if neither is exactly right? I would want to live in a world without work, because people could
+      spend their time on family, hobbies, and things they care about / I would not want to live in a world without
+      work, because jobs give people purpose, structure, and a place in their community / Not sure
+    responses: [would_want, would_not_want, not_sure]
+    units: [percent]
+  br_ai_run_future_view:
+    publisher: Blue Rose Research
+    label: An AI-run future sounds good or bad
+    share: true
+    wording: >-
+      Some leaders of AI companies say that in the future, AI may do nearly all of the work and make nearly all of
+      the decisions, and people would live comfortable lives but have little role or control. AI CEOs have compared
+      humans in that future to pet dogs. Which of the following comes closer to your view, even if neither is
+      exactly right? This future sounds good — people would be taken care of and free to enjoy their lives / This
+      future sounds bad — people would lose purpose and control over their own lives / Not sure
+    responses: [good, bad, not_sure]
+    units: [percent]
+  br_ai_run_future_likely:
+    publisher: Blue Rose Research
+    label: An AI-run future will probably happen
+    share: true
+    wording: >-
+      Thinking about that same idea — AI doing nearly all the work and decision-making while people live
+      comfortably with little control — which of the following comes closer to your view? A future like this will
+      probably happen at some point / A future like this probably will not happen / Not sure
+    responses: [will_probably_happen, probably_will_not_happen, not_sure]
+    units: [percent]
+  br_ubi_jobless_future:
+    publisher: Blue Rose Research
+    label: Universal basic income if AI takes the jobs
+    share: true
+    wording: >-
+      Imagine a future in which artificial intelligence and robots do much of the work people do today, and there
+      are far fewer jobs for people. In that future, would you support or oppose a universal basic income, where the
+      government sends every adult a set amount of money each month whether or not they have a job?
+    responses: [strongly_support, somewhat_support, somewhat_oppose, strongly_oppose, not_sure]
+    units: [percent]
+  br_stop_ai_button:
+    publisher: Blue Rose Research
+    label: Would push a button to stop AI advancing
+    share: true
+    wording: >-
+      Imagine there was a button that would stop AI from advancing any further, starting today. The AI tools that
+      exist now, like ChatGPT, would keep working exactly as they do, but no newer or more powerful AI would ever be
+      built. Would you push that button?
+    responses: [definitely_push, probably_push, probably_not_push, definitely_not_push, not_sure]
+    units: [percent]
+  br_ai_conscious:
+    publisher: Blue Rose Research
+    label: AI could someday be conscious
+    share: true
+    wording: >-
+      Scientists disagree about whether AI programs could ever be conscious, meaning they would have real feelings
+      and experiences of their own. Which of the following comes closer to your view, even if neither is exactly
+      right? AI could someday be conscious, because thinking and feeling may come from how information is
+      processed, and machines process information too / AI will never be conscious, because feelings come from
+      being a living creature, and machines only imitate what people say / Not sure
+    responses: [could_someday, will_never, not_sure]
+    units: [percent]
+  br_ai_legal_rights:
+    publisher: Blue Rose Research
+    label: AI systems should have legal rights
+    share: true
+    wording: >-
+      Some people have started debating whether advanced artificial intelligence (AI) systems should have legal
+      rights of their own, such as protection from being mistreated or shut down. Which of the following comes
+      closer to your view, even if neither is exactly right? AI systems should have some legal rights, because they
+      may become able to think and feel / AI systems should not have legal rights, because they are tools that
+      people build and own / Not sure
+    responses: [should, should_not, not_sure]
+    units: [percent]
+
+  # --- Pew Research Center, American Trends Panel ---
+  pew_ai_jobs_20y:
+    publisher: Pew Research Center
+    label: AI will lead to fewer jobs in the U.S.
+    share: true
+    wording: >-
+      Thinking about the U.S. over the next 20 years, do you think that artificial intelligence (AI) will lead to...
+      More jobs / Fewer jobs / Will not make much difference / Not sure
+    responses: [fewer_jobs]
+    units: [percent]
+  pew_ai_concern:
+    publisher: Pew Research Center
+    label: More concerned than excited about AI
+    share: true
+    wording: >-
+      Overall, would you say the increased use of artificial intelligence (AI) in daily life makes you feel… More
+      excited than concerned / More concerned than excited / Equally concerned and excited. (The 2021 wording
+      differed; see the topline's note.)
+    responses: [more_concerned]
+    units: [percent]
+
+  # --- Stanford Digital Economy Lab / ADP Research ("Canaries") ---
+  canaries_emp_change_vs_q1:
+    publisher: Stanford Digital Economy Lab
+    label: Employment change in AI-exposed occupations vs the least-exposed, Nov 2022–Jun 2026
+    wording: >-
+      Employment-weighted occupation-level long-difference estimate of the percent change in employment between
+      November 2022 and June 2026, for one age group: the coefficient on an AI-exposure quintile indicator,
+      relative to the least-exposed quintile (GPT-4 β exposure measure; ADP payroll panel of firms observed since
+      January 2018). Responses name the quintile and the occupational controls: none (Panel A), college share
+      (Panel C), or interest-rate exposure, college share and work from home jointly (Panel F).
+    responses: [q4_no_controls, q5_no_controls, q5_college_share, q4_all_controls, q5_all_controls]
+    units: [proportion]
+  canaries_shortfall_22_25:
+    publisher: Stanford Digital Economy Lab
+    label: Shortfall of 22–25-year-olds in highly AI-exposed occupations vs similarly aged peers
+    wording: >-
+      How far employment among workers aged 22–25 in highly AI-exposed occupations stands below where it would be
+      if it had kept pace with employment among similarly aged workers in less-exposed occupations.
+    responses: [shortfall]
+    units: [percent]
+  adp_canaries_yoy:
+    publisher: ADP Research
+    label: Year-over-year employment change by AI exposure (Canaries Dashboard)
+    wording: >-
+      Year-over-year percent change in employment for one age group in the occupations with high or the least
+      exposure to AI, from the monthly Canaries Dashboard (a five-year balanced sample of ADP client firms).
+    responses: [high_exposure, least_exposure]
+    units: [percent]
+
+  # --- Federal Reserve Bank of New York ---
+  nyfed_recent_grads:
+    publisher: Federal Reserve Bank of New York
+    label: Labor market for recent college graduates
+    wording: >-
+      Recent college graduates are those aged 22 to 27 with a bachelor's degree or higher, excluding those enrolled
+      in school. Unemployment rate; underemployment rate (share working in a job that typically does not require a
+      college degree).
+    responses: [unemployment_rate, underemployment_rate]
+    units: [percent]

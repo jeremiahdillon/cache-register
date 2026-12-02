@@ -209,6 +209,17 @@ sources:
     cadence: weekly
     requires: []
     enabled: true
+  - id: curated_study_figures
+    history: curated
+    revisions: append-only
+    # Facts we recorded from published survey and study tables. Blue Rose Research publishes no reuse terms, so
+    # the inlined data (data.json, blog_html) stays blocked; charts are allowed by the author's policy (PLAN §7).
+    redistribution: unknown
+    derived_charts: allowed-with-attribution
+    attribution: "Cache Register curated study figures, from the cited surveys and studies, as of {as_of}"
+    cadence: weekly
+    requires: []
+    enabled: true
 
   # One-off market data for explore/2026-10-14-coreweave-credit (author, 2026-10-14): personal,
   # non-commercial use; raw never committed or inlined; derived charts credited. Disabled = not on the
