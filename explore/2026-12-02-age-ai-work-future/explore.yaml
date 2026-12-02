@@ -1,4 +1,14 @@
 # Exploration config (same schema as receipt.yaml). Prompted by the author on 2026-12-02, after a Blue Rose Research
 # poll (Nov 19–20, 2026) found younger adults far more open to a world without work. Plan:
-# docs/plans/2026-12-02-age-ai-work-future.md. Sources and visuals are added once `curated_study_figures` exists.
+# docs/plans/2026-12-02-age-ai-work-future.md. Every figure comes from the study_figures mart (140).
+# Blue Rose publishes no reuse terms (redistribution unknown), so there is no blog_html and no data.json.
 title: Young adults, AI and work
+sources: [curated_study_figures]
+config: {}
+visuals:
+  - {name: ladder, chart: ladder, targets: [x_png, linkedin_png]}
+  - {name: impact, chart: impact, targets: [x_png, linkedin_png]}
+  - {name: threat-jobs, chart: threat_jobs, targets: [x_png, linkedin_png]}
+  - {name: threat-concern, chart: threat_concern, targets: [x_png, linkedin_png]}
+  - {name: expectation, chart: expectation, targets: [x_png, linkedin_png]}
+  - {name: acceptance, chart: acceptance, targets: [x_png, linkedin_png]}

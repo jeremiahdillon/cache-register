@@ -1,6 +1,10 @@
 # Plan: young adults, AI and work: impact, threat, expectation, acceptance (exploration)
 
-Status: PROPOSED · 2026-12-02 · exploration `explore/2026-12-02-age-ai-work-future/`
+Status: EXPLORATION BUILT · 2026-12-02 · exploration `explore/2026-12-02-age-ai-work-future/`
+
+Outcome (2026-12-02): source `curated_study_figures` (202 rows, mart 140) and six stills (ladder, impact, two
+candidates for step 2, expectation, acceptance). The youngest band stands out at every step; the author picks the
+step-2 chart after review. Not promoted.
 
 ## Question
 A Blue Rose Research poll (Nov 19–20, 2026, memo of Nov 22) finds adults 18–34 far more open than those 65+ to a
