@@ -93,3 +93,53 @@ As with Census in `census_btos`, our own arithmetic (net scores, change since 20
    seed it. Each figure is read against the source and checked by a second read.
 2. Add mart rows and charts 1–5 in the exploration; render to `outputs/`.
 3. Write the README findings and caveats, then review with the author.
+
+## Next: summary alternatives and a fifth dimension (author, 2026-12-02)
+
+State at hand-off: steps 1–3 are done on branch `claude/age-ai-work-future` (source, mart 140, six stills, README).
+Still open with the author: which felt-threat chart to keep (`threat-jobs` or `threat-concern`).
+
+### A. Mock up five alternatives to the `ladder` summary (stills only, in this exploration)
+All five, so the author can compare them with the current `ladder`. Each a new visual in `explore.yaml`
+(`x_png`, `linkedin_png`), built from the frames `analysis.py` already makes:
+1. **Youngest vs oldest, one row per step.** Four rows, each a dumbbell from the oldest to the youngest band on its
+   own small axis in its own units, both bands named ("22–25: −17.9% · 50+: −0.9%") and the gap at the right.
+   Drops the middle bands.
+2. **Heatmap by age decade.** Rows are the steps; columns are 20s, 30s, 40s, 50s, 60s, 70s+. Each source's bands
+   become cells spanning the decades they cover (a merged cell shows a mismatched band). Colour is the band's
+   position within its row's own range (dark = most affected / most open); the real value is printed in every
+   cell. The subtitle must say the colour is scaled within each row.
+3. **Four lines, rescaled 0–1 per measure,** on one age axis (min band 0, max band 1), real values labelled at the
+   ends. Flag in the README that rescaling hides how concentrated impact is (one band) vs acceptance (steady).
+4. **A left-to-right chain:** four boxes (Impact, Felt threat, Expectation, Acceptance), each a mini chart by age with
+   the youngest band in lime and one big number for it. Neutral connectors, not causal arrows, plus a line saying
+   these are different samples.
+5. **Two portraits, "a 23-year-old vs a 68-year-old":** two columns of four stat tiles, each tile showing the value
+   for the band containing that age and naming the band (22–25 / 18–29 / 18–34; 50+ / 65+).
+
+### B. Add a fifth dimension: share of the electorate
+The author's point: older adults make up a larger share of the people who actually vote. Policy on AI and work may
+therefore be shaped by the age groups least affected and least open, not by the young.
+
+Data to look for, in this order (record figures in `curated_study_figures`, or add a proper source if it is a clean
+public download):
+- **U.S. Census Bureau, Current Population Survey Voting and Registration Supplement**: reported voting by age
+  (Table 1 / Table 2) for November 2024 and the 2022 midterm. Public domain. Gives each age group's share of voters,
+  of the citizen voting-age population and its turnout. (The 2026 midterm supplement is usually published the
+  following spring or summer, so it is probably not out yet: check.)
+- Validated-voter studies (e.g. Pew's validated voters, Catalist) for a cross-check: CPS self-reports overstate
+  turnout, unevenly by age.
+
+What to show: each band's **share of voters vs share of adults** (over- or under-represented), placed as a fifth step
+in the summary alternatives ("who decides"). The young are expected to be under-represented and 65+
+over-represented. Caveats: it is the electorate, not policy influence; turnout differs between presidential and
+midterm years; CPS age bands (18–24, 25–34, 35–44, 45–54, 55–64, 65–74, 75+) differ again from the others.
+
+### Working notes
+- Build privately: `CACHEREG_BUILD_DIR=<scratch>/build cachereg build` (and `... render explore/2026-12-02-...`);
+  outputs go to gitignored `outputs/`. `cachereg fetch curated_study_figures` after changing the CSV.
+- Charts follow `render.py`'s contract and are built through `cachereg.viz.fit.fit`. The ladder lays out 1×4,
+  2×2 or 4×1 by aspect ratio: a 16:9 still leaves a short plot box after the header.
+- In a layer, give every `y` encoding the same axis setting (`axis=None` on all of them). A layer mixing
+  `axis=None` with a default axis fails in vl-convert ("Cannot read properties of undefined (reading 'forEach')").
+- Rows are append-only: corrections are new rows with `-2` ids that `supersede` the old one.
