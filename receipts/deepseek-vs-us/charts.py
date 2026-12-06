@@ -293,25 +293,52 @@ def _build_spec(wide, cum, ds, labels, state, axis, pad, w, h, fs, y_title) -> d
 ROW = 1.25  # label row pitch, in font sizes
 
 
+def _block_top(blk: list[str], px: dict[str, float], height: dict[str, float]) -> float:
+    """Top of a block of stacked labels that puts the mean offset of its labels from their lines at zero."""
+    offsets, y = [], 0.0
+    for s in blk:
+        offsets.append(px[s] - y)
+        y += height[s]
+    return sum(offsets) / len(offsets)
+
+
 def _label_layout(finals: dict[str, float], rows: dict[str, list[str]], axis: float, h: float, fs: float) -> dict:
     """Each label's settled pixel position at this frame's y-axis, and where it slides in from.
 
-    Labels are kept in their top-to-bottom order and nudged apart by whole rows (a two-row label takes two). A grey
-    step's label slides out from behind the previous step's settled label (Anthropic's from the axis); DeepSeek's
-    (if present) from behind the all-US label. Only the labels that start in the open fade in."""
+    Labels are kept in their top-to-bottom order; overlapping ones are stacked by whole rows (a two-row label takes
+    two) as a block centred on their lines, kept inside the plot. A grey step's label slides out from behind the
+    previous step's settled label (Anthropic's from the axis); DeepSeek's (if present) from behind the all-US label.
+    Only the labels that start in the open fade in."""
     gap = LABEL_PX * fs * ROW
     px = {s: h * (1 - v / axis) for s, v in finals.items()}
     order = sorted(px, key=px.get)
-    out = dict(px)
+    # Labels that would overlap form a block centred on their lines (mean offset zero), so a crowded stack spreads
+    # above and below its lines rather than only downwards. Blocks merge until none overlap; at the moment two
+    # blocks touch, the merged block sits where they were, so positions move continuously as the axis grows.
+    height = {s: gap * len(rows[s]) for s in order}
+    blocks: list[list[str]] = []
+    for s in order:
+        blocks.append([s])
+        while len(blocks) > 1:
+            a, b = blocks[-2], blocks[-1]
+            if _block_top(a, px, height) + sum(height[x] for x in a) <= _block_top(b, px, height):
+                break
+            blocks[-2:] = [a + b]
+    out = {}
+    for blk in blocks:
+        y = _block_top(blk, px, height)
+        for s in blk:
+            out[s], y = y, y + height[s]
+    # Keep the stack inside the plot: push down from the top edge, then up from the bottom edge.
     out[order[0]] = max(out[order[0]], gap / 2)
     for a, b in zip(order, order[1:], strict=False):
-        out[b] = max(out[b], out[a] + gap * len(rows[a]))
+        out[b] = max(out[b], out[a] + height[a])
     last = order[-1]
     limit = h - gap / 2 - gap * (len(rows[last]) - 1)
     if out[last] > limit:
         out[last] = limit
         for a, b in zip(reversed(order[:-1]), reversed(order[1:]), strict=False):
-            out[a] = min(out[a], out[b] - gap * len(rows[a]))
+            out[a] = min(out[a], out[b] - height[a])
     grey = [s for s in finals if s != "ds"]
     starts = {g: (out[grey[i - 1]] if i else h) for i, g in enumerate(grey)}
     if "ds" in finals:

@@ -820,3 +820,5 @@ Phase 1 only where marked):
    model-type field to `models.yaml` (generative / evaluation / embedding, from LiteLLM's `mode` where
    known), measure each type's token share per source over time, and decide per analysis whether to
    exclude or show non-generative tokens separately. Spend is barely affected (they are cheap).
+   Decided for deepseek-vs-us (author, 2026-12-06): excluded, by name (`NON_GENERATIVE` in its
+   `analysis.py`: Jev, `pplx-decider`) until the model-type field exists.

@@ -29,6 +29,10 @@ LAB_ORDER = ["OpenAI", "Anthropic", "Google", "xAI (Grok)", OTHER_US_CLOSED]
 TABLE_PERCENT_COLUMNS: list[str] = []
 MIN_DAYS = 6  # a week with one missing day still counts, scaled to 7 days (OpenRouter lacks Jun 15 and Jul 15, 2025)
 EMBEDDING = r"embed|bge-|/bge|e5-|minilm"  # as in open-middle: embedding models are not chat/completion traffic
+# Classification/decision models (LiteLLM mode "evaluation": typed answers, output free) are not like-for-like
+# with chat/completion tokens: TypeSafe's Jev and Perplexity's pplx-decider.
+NON_GENERATIVE = r"^typesafe/jev|/pplx-decider"
+EXCLUDED = f"{EMBEDDING}|{NON_GENERATIVE}"
 T = 1e12
 
 
@@ -55,7 +59,7 @@ def _daily(con, as_of: date) -> pl.DataFrame:
         WHERE v.vendor_id = 'deepseek' OR (v.hq = 'US' AND NOT starts_with(v.vendor_id, '_'))
         GROUP BY ALL
         """,
-        [as_of, EMBEDDING],
+        [as_of, EXCLUDED],
     )
 
 
@@ -140,7 +144,7 @@ def build(con, as_of: date, cfg: dict) -> Story:
         sources=["openrouter_rankings"],
         as_of=as_of,
         method=(
-            "tokens as reported by OpenRouter, each model's own tokenizer; free variants included; embeddings "
+            "tokens as reported, by each model's own tokenizer; free variants included; embeddings and classifiers "
             "excluded; identified top-50 models only; open vs closed per model"
         ),
         caveats=[
